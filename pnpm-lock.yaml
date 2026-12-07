@@ -486,6 +486,37 @@ importers:
         specifier: catalog:test
         version: 4.1.11(@opentelemetry/api@1.9.0)(@types/node@25.9.5)(@vitest/coverage-v8@4.1.11)(vite@8.3.8(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))
 
+  packages/opencode-spending:
+    dependencies:
+      '@opencode/plugin':
+        specifier: 2.0.16
+        version: 2.0.16(@opentelemetry/semantic-conventions@1.45.0)(redis@6.3.1(@opentelemetry/api@1.9.0))(supports-color@10.2.2)
+    devDependencies:
+      '@comment-labs/oxlint-config':
+        specifier: workspace:*
+        version: link:../oxlint-config
+      '@comment-labs/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@types/node':
+        specifier: catalog:types
+        version: 25.9.5
+      oxlint:
+        specifier: catalog:lint
+        version: 1.95.0(oxlint-tsgolint@7.0.2008)
+      oxlint-tsgolint:
+        specifier: catalog:lint
+        version: 7.0.2008
+      tsdown:
+        specifier: catalog:toolchain
+        version: 0.23.1(oxc-resolver@11.24.2)(typescript-native-bridge@6.0.3-bridge.12.tsgo.7.0.2)
+      typescript:
+        specifier: catalog:toolchain
+        version: typescript-native-bridge@6.0.3-bridge.12.tsgo.7.0.2
+      vitest:
+        specifier: catalog:test
+        version: 4.1.11(@opentelemetry/api@1.9.0)(@types/node@25.9.5)(@vitest/coverage-v8@4.1.11)(vite@8.3.8(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))
+
   packages/opencode-unbash-guard:
     dependencies:
       '@opencode/plugin':
