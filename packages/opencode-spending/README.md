@@ -1,35 +1,31 @@
-# OpenCode Spending
+# OpenCode Model Pricing
 
-An OpenCode plugin that records completed Claude and OpenAI assistant-message token usage and estimates equivalent API spend.
+An OpenCode plugin that supplies model pricing metadata to OpenCode for Claude and OpenAI models.
 
-## What it tracks
+## What it does
 
-- Completed assistant messages from the `anthropic` and `openai` providers.
-- Input, output, reasoning, and cached input token counts when OpenCode includes them.
-- Daily totals by provider and model, saved in the plugin's persistent storage.
-- Estimated public API pricing, with a `spending_report` tool for today, this week, this month, or all recorded usage.
-
-Reasoning tokens are shown as a subset of output and are not charged twice. Models without a matching price still have their usage counted and are reported as unpriced.
+- Uses OpenCode's provider transform API to populate the `cost` field on matching `anthropic` and `openai` model definitions.
+- Pricing is per million tokens, including input, output, cache-read, and cache-write rates.
+- OpenCode can use the model cost metadata in its own model and usage displays; this plugin does not add a reporting tool or store usage.
+- Models without a matching built-in or configured price are left unchanged.
 
 ## Install
 
-Add the plugin to `opencode.json`:
+Add the plugin to `opencode.json` or `opencode.jsonc`:
 
-```json
+```jsonc
 {
-  "plugin": ["@comment-labs/opencode-spending"]
+  "plugins": ["@comment-labs/opencode-spending"]
 }
 ```
 
-Invoke `spending_report` and choose `today`, `week`, `month`, or `all`.
-
 ## Price overrides
 
-Prices are USD per million tokens. Configure exact OpenCode model IDs to override or add rates:
+Built-in prices are USD per million tokens. Configure exact OpenCode model IDs to override built-in prices or add prices for additional models:
 
-```json
+```jsonc
 {
-  "plugin": [
+  "plugins": [
     {
       "package": "@comment-labs/opencode-spending",
       "options": {
@@ -47,8 +43,8 @@ Prices are USD per million tokens. Configure exact OpenCode model IDs to overrid
 }
 ```
 
-Built-in API rates were checked against the [OpenAI pricing page](https://developers.openai.com/api/docs/pricing) and [Anthropic pricing documentation](https://platform.claude.com/docs/en/about-claude/pricing) on 2026-12-07. They are defaults, not a live pricing feed.
+Built-in API rates were checked against the [OpenAI pricing page](https://developers.openai.com/api/docs/pricing) and [Anthropic pricing documentation](https://platform.claude.com/docs/en/about-claude/pricing) on 2026-12-07. They are static defaults, not a live pricing feed.
 
 ## Caveats
 
-This is an estimate based on usage exposed by OpenCode, not an invoice or provider billing API. It does not account for subscription plans, negotiated rates, batch/priority modes, long-context tiers, regional multipliers, or differences in cache-write duration pricing. API pricing may not reflect the cost of requests made under a Claude or OpenAI subscription. Token usage absent from OpenCode's completed message cannot be reconstructed by this plugin.
+Prices can change, and the built-in table may not include every model or pricing tier. Overrides let you provide your own rates. This supplies public API pricing metadata; it does not calculate subscription-plan charges or negotiated rates.

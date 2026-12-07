@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@comment-labs/opencode-spending",
   "version": "0.1.0",
-  "description": "OpenCode plugin that tracks Claude and OpenAI token usage and estimates API spend.",
+  "description": "OpenCode plugin that supplies Claude and OpenAI model pricing metadata.",
   "license": "Apache-2.0",
   "author": "CommEnt Team",
   "type": "module",
